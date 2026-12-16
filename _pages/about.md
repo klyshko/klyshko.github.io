@@ -1,7 +1,6 @@
 ---
 permalink: /
 title: ""
-excerpt: ""
 author_profile: false
 layout: home
 redirect_from: 
@@ -10,7 +9,7 @@ redirect_from:
 ---
 
 <div class="iso-hero">
-  <div class="iso-hero__panel">
+  <div class="iso-hero__panel iso-hero__panel--contained">
     <div class="iso-hero__copy">
       <img src="/images/eugene-klyshko-portrait.png" alt="Eugene Klyshko" class="iso-hero__photo" />
       <h1 class="iso-hero__title">Hi, my name is Eugene, and I enjoy solving complex problems at the intersection of science, technology, and healthcare.</h1>

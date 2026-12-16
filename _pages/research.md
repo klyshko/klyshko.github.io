@@ -9,7 +9,7 @@ redirect_from:
 <div class="iso-hero iso-hero--research">
   <div class="iso-hero__panel iso-hero__panel--contained">
     <div class="iso-hero__copy">
-      <h1 class="iso-hero__title">Research on protein dynamics, water networks &amp; molecular allostery.</h1>
+      <h2 class="iso-hero__title">Research on protein dynamics, water networks &amp; molecular allostery.</h2>
       <p class="iso-hero__subtitle">On my PhD journey to unravel how proteins function and regulate their activities, I focused on a critical yet often overlooked component: water. I developed computational methods showing how hydration shells and internal water molecules influence protein stability, dynamics, and allosteric communication.</p>
     </div>
     <figure class="iso-hero__visual iso-hero__visual--contained">
@@ -52,7 +52,7 @@ redirect_from:
 <h2>Water-mediated allostery</h2>
 <p>I extended my computational methods to investigate how water influences protein allostery, a process where distant sites within a protein communicate to regulate its activity. My research on a model enzyme revealed that water networks within the protein can stabilize and enhance allosteric signalling when water (H₂O) is replaced with its heavy counterpart (D₂O). This opens up exciting possibilities for protein engineering by manipulating water-mediated communication pathways.</p>
 <div class="iso-section__links">
-<a href="/research/">Unpublished</a>
+<span class="iso-section__status">Unpublished</span>
 </div>
 </div>
 
@@ -72,7 +72,7 @@ In essence, my research combines molecular simulations with experimental data to
   Method
 </div>
 <h2>Molecular dynamics (MD) simulations</h2>
-<p><img src="/images/ezgif-3-e1da36ca2200.gif" alt="md" width="180px" align="left" style="padding:10px;">
+<p><img src="/images/ezgif-3-e1da36ca2200.gif" alt="Molecular dynamics simulation animation of a protein in explicit water" width="180px" align="left" style="padding:10px;">
 This approach is sometimes called a "computational microscope"; equations of motion are numerically integrated for every atom based on an empirical potential energy function. Simulations produce long time-resolved trajectories of atomic coordinates and provide a representation of a given molecule's structural ensemble. MD simulations offer a unique advantage over other biophysical techniques by providing an explicit description of the solvent molecules surrounding the protein. This explicit representation of protein-solvent interactions is crucial for understanding solvent-mediated mechanisms of allosteric regulation and functional dynamics. In MD simulations, it is possible to precisely control the protein environment (pressure, temperature, ion concentration, and presence of co-solutes) to mimic experimental or physiological conditions. Comparison of simulations performed under different conditions makes it possible to identify the effects of a wide variety of molecular perturbations. By accurately simulating protein motions and interactions with the surrounding environment, MD simulations can fill in the gaps in our understanding of proteins due to limited experimental data, by providing insights into the free energy landscapes of proteins.</p>
 </div>
 
@@ -82,7 +82,7 @@ This approach is sometimes called a "computational microscope"; equations of mot
   Method
 </div>
 <h2>Markov State Models (MSMs)</h2>
-<p><img src="/images/MSM.png" alt="MSMs" width="250px" align="left" style="padding:10px;">
+<p><img src="/images/MSM.png" alt="Markov State Model diagram showing conformational states and transition probabilities" width="250px" align="left" style="padding:10px;">
 I develop robust, accurate and easy-to-interpret <a href="https://pubs.acs.org/doi/10.1021/jacs.7b12191">Markov state models</a> for protein dynamics. The steps often include proper featurization of conformational states, extraction of the most significant features through dimensionality reduction, clustering of the conformations into distinct kinetically relevant states, building an MSM transition matrix, and estimating the accuracy of the MSM based on objective quality metrics.</p>
 </div>
 
@@ -92,8 +92,8 @@ I develop robust, accurate and easy-to-interpret <a href="https://pubs.acs.org/d
   Method
 </div>
 <h2>Dimensionality reduction &amp; clustering</h2>
-<p><img src="/images/clusters.png" alt="clusters" width="200px" align="left" style="padding:10px;">
-<img src="/images/MDS.png" alt="mds" width="200px" align="right" style="padding:10px;">
+<p><img src="/images/clusters.png" alt="Clustering of protein conformations from molecular dynamics trajectories" width="200px" align="left" style="padding:10px;">
+<img src="/images/MDS.png" alt="Multidimensional scaling projection of protein conformational space" width="200px" align="right" style="padding:10px;">
 I use dimensionality reduction and clustering of molecular conformations sourced from protein simulations. Clustering methods used to analyze MD trajectories require specification of various parameters, including the number of clusters. The number of clusters is an approximation to the number of conformational states since geometrically and energetically similar structures share the same conformational states. This parameter is often unknown in advance and is the quantity of interest itself, making this problem challenging.</p>
 </div>
 

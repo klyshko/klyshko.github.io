@@ -50,4 +50,4 @@ The site will be available at `http://localhost:4000/`.
 
 ## Deployment
 
-Push to the `master` branch. GitHub Pages builds and deploys automatically.
+Push to the `main` branch. GitHub Pages builds and deploys automatically.

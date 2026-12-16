@@ -12,14 +12,13 @@ redirect_from:
 <div class="iso-hero iso-hero--cv">
   <div class="iso-hero__panel iso-hero__panel--contained">
     <div class="iso-hero__copy">
-      <h1 class="iso-hero__title">Biotech R&amp;D - AI/ML - Comp Bio</h1>
+      <h2 class="iso-hero__title">Biotech R&amp;D - AI/ML - Comp Bio</h2>
       <p class="iso-hero__subtitle">With a PhD in Physics and over 4 years of industry experience in AI and biotech, I am committed to advancing science and technological innovation. I bring strong quantitative skills, paired with a solid track record in scientific communication, data visualization, and mentoring across disciplines. I'm passionate about contributing to projects that have a positive impact on society.</p>
     </div>
   </div>
 </div>
 
-Skills
-======
+## Skills
 - **Programming:** Python, C/C++, NumPy, Pandas
 - **Machine Learning:** PyTorch, scikit-learn, computer vision, active learning, diffusion models, large language models
 - **Protein Modeling and Design:** protein language models (ESM2), structure prediction models (AlphaFold, OpenFold, Boltz), inverse folding models (ProteinMPNN), protein design workflows (RFdiffusion, BindCraft), BioEmu
@@ -28,8 +27,7 @@ Skills
 - **Parallel and Scientific Computing:** CUDA, MPI, OpenMP, statistics, linear algebra, graph analysis, statistical physics
 - **MLOps and Research Infrastructure:** AWS, Git, JIRA/Asana, experiment tracking (W&B), workflow automation, research tooling
 
-Education
-======
+## Education
 * Ph.D. in Computational Biophysics, **University of Toronto**, 2024
 * M.Sc. in Computational Chemistry, **University of Massachusetts Lowell**, 2017
 * B.S. in Applied Mathematics and Physics, **Moscow Institute of Physics and Technology**, 2014
@@ -73,21 +71,27 @@ Education
     - Bioinformatics analysis of protein databases to extract clusters of protein contacts.
     - Developing multiscale computational models of fibrin oligomers.
 
-Publications
-======
-  <ul>{% for post in site.publications %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+## Publications
 
-Talks and Posters
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching %}
+<div class="cv-list">
+  {% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+  {% endfor %}
+</div>
+
+## Talks and Posters
+
+<div class="cv-list">
+  {% for post in site.talks reversed %}
+    {% include archive-single-talk-cv.html %}
+  {% endfor %}
+</div>
+
+## Teaching
+
+<div class="cv-list">
+  {% for post in site.teaching reversed %}
+    {% include archive-single-cv.html %}
+  {% endfor %}
+</div>
   

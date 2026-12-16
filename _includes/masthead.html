@@ -23,7 +23,23 @@
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            {% assign is_active = false %}
+            {% if link.url == '/' %}
+              {% if page.url == '/' or page.url == '/index.html' %}
+                {% assign is_active = true %}
+              {% endif %}
+            {% elsif link.url == '/publications/' %}
+              {% if page.url == '/publications/' or page.url contains '/publication/' %}
+                {% assign is_active = true %}
+              {% endif %}
+            {% elsif link.url == '/presentations/' %}
+              {% if page.url == '/presentations/' or page.url contains '/talks/' %}
+                {% assign is_active = true %}
+              {% endif %}
+            {% elsif page.url == link.url or page.url contains link.url %}
+              {% assign is_active = true %}
+            {% endif %}
+            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}"{% if is_active %} class="is-active" aria-current="page"{% endif %}>{{ link.title }}</a></li>
           {% endfor %}
         </ul>
         <button class="greedy-nav__toggle hidden" type="button" hidden>
