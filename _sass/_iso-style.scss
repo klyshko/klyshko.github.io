@@ -1172,6 +1172,7 @@ blockquote p {
 
 .page--home {
   background: var(--iso-white) !important;
+  overflow-x: clip !important;
 }
 
 .iso-hero__photo {
@@ -1225,11 +1226,11 @@ blockquote p {
 .iso-hero__visual {
   position: absolute;
   z-index: 2;
-  right: clamp(-3.5rem, -2vw, -1rem);
-  bottom: clamp(-4.5rem, -3.5vw, -2rem);
+  right: clamp(-8.5rem, -5.8vw, -3rem);
+  bottom: clamp(-9rem, -7.2vw, -4.25rem);
   transform: rotate(-2deg);
   margin: 0;
-  width: clamp(320px, 38vw, 510px);
+  width: clamp(360px, 42vw, 600px);
   aspect-ratio: 1;
   display: flex;
   align-items: center;
