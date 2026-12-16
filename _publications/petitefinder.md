@@ -11,8 +11,6 @@ citation: 'Christopher J Nunn, Eugene Klyshko, Sid Goyal (2023). &quot;petiteFin
 
 DOI: [https://doi.org/10.1186/s12859-023-05168-5](https://doi.org/10.1186/s12859-023-05168-5)
 
-Download PDF: [Download paper here](/files/pf.pdf)
-
 **Background**
 Mitochondrial respiration is central to cellular and organismal health in eukaryotes. In baker’s yeast, however, respiration is dispensable under fermentation conditions. Because yeast are tolerant of this mitochondrial dysfunction, yeast are widely used by biologists as a model organism to ask a variety of questions about the integrity of mitochondrial respiration. Fortunately, baker’s yeast also display a visually identifiable Petite colony phenotype that indicates when cells are incapable of respiration. Petite colonies are smaller than their Grande (wild-type) counterparts, and their frequency can be used to infer the integrity of mitochondrial respiration in populations of cells. Unfortunately, the computation of Petite colony frequencies currently relies on laborious manual colony counting methods which limit both experimental throughput and reproducibility.
 

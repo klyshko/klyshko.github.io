@@ -326,6 +326,20 @@ a::after {
   transform: none !important;
 }
 
+.masthead__menu-item a.is-active,
+.masthead__menu-item a[aria-current="page"] {
+  color: var(--iso-white) !important;
+  border-color: var(--iso-accent) !important;
+  background: var(--iso-accent) !important;
+}
+
+.masthead__menu-item a.is-active:hover,
+.masthead__menu-item a[aria-current="page"]:hover {
+  color: var(--iso-white) !important;
+  border-color: var(--iso-accent-hover) !important;
+  background: var(--iso-accent-hover) !important;
+}
+
 /* Greedy overflow toggle: hidden; mobile menu uses .site-nav__burger instead */
 $site-nav-mobile-max: 768px;
 
@@ -589,11 +603,11 @@ $site-nav-mobile-max: 768px;
   background: var(--iso-accent-light);
 }
 /*
- * Basemap is CARTO Light (see presentations-map.html), not OpenTopoMap - topo/forest tiles stay green
- * no matter how we filter. Tint lightly toward navy; markers use --iso-accent.
+ * Basemap is OpenStreetMap (see presentations-map.html). Desaturate first so green parks/roads
+ * become neutral, then tint lightly toward navy to match --iso-accent.
  */
 #presentation-leaflet-map .leaflet-tile-pane img {
-  filter: sepia(0.35) hue-rotate(202deg) saturate(0.42) contrast(0.94) brightness(0.9);
+  filter: grayscale(1) sepia(0.28) hue-rotate(192deg) saturate(1.15) contrast(0.95) brightness(1.02);
 }
 .presentations-map-note {
   font-size: 0.8rem;
@@ -659,7 +673,7 @@ $site-nav-mobile-max: 768px;
   height: 80px !important;
   border-radius: 50% !important;
   border: 2px solid var(--iso-accent-light) !important;
-  box-shadow: 0 2px 12px rgba(13, 148, 136, 0.1) !important;
+  box-shadow: 0 2px 12px rgba(19, 45, 86, 0.12) !important;
   object-fit: cover !important;
   max-width: 80px !important;
   padding: 0 !important;
@@ -740,20 +754,23 @@ $site-nav-mobile-max: 768px;
 }
 
 .author__urls a {
-  display: block !important;
+  display: inline-block !important;
   font-size: 0.78rem !important;
-  color: var(--iso-gray-700) !important;
-  text-decoration: none !important;
+  color: var(--iso-accent) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(19, 45, 86, 0.25) !important;
+  text-underline-offset: 3px !important;
   padding: 0.15rem 0 !important;
   border: none !important;
   border-radius: 0 !important;
-  font-weight: 300 !important;
-  transition: color 0.2s ease !important;
+  font-weight: 400 !important;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease !important;
   background: transparent !important;
 }
 
 .author__urls a:hover {
-  color: var(--iso-accent) !important;
+  color: var(--iso-accent-hover) !important;
+  text-decoration-color: var(--iso-accent) !important;
   background: transparent !important;
   border-color: transparent !important;
   transform: none !important;
@@ -829,6 +846,19 @@ $site-nav-mobile-max: 768px;
 
 /* ---- ARCHIVE ITEMS ---- */
 
+.list__item {
+  padding-right: 0 !important;
+  margin: 0 0 1rem 0 !important;
+}
+
+.list__item:last-child {
+  margin-bottom: 0 !important;
+}
+
+.cv-list {
+  margin: 0.75rem 0 2rem 0 !important;
+}
+
 .archive__item {
   background: var(--iso-white) !important;
   border: 1px solid var(--iso-accent-light) !important;
@@ -838,6 +868,10 @@ $site-nav-mobile-max: 768px;
   padding: 1.5rem 1.75rem !important;
   margin: 0 0 1rem 0 !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.list__item > .archive__item {
+  margin-bottom: 0 !important;
 }
 
 .archive__item--link-card {
@@ -1148,7 +1182,7 @@ blockquote p {
   border: 3px solid var(--iso-accent-light);
   margin-bottom: 1.5rem;
   display: block;
-  box-shadow: 0 4px 24px rgba(13, 148, 136, 0.18), 0 0 0 6px rgba(13, 148, 136, 0.06);
+  box-shadow: 0 4px 24px rgba(19, 45, 86, 0.16), 0 0 0 6px rgba(19, 45, 86, 0.06);
 }
 
 .iso-hero__title {
@@ -1174,7 +1208,7 @@ blockquote p {
 .iso-hero__subtitle a {
   color: var(--iso-accent) !important;
   text-decoration: underline !important;
-  text-decoration-color: rgba(13, 148, 136, 0.3) !important;
+  text-decoration-color: rgba(19, 45, 86, 0.35) !important;
   text-underline-offset: 3px !important;
 }
 
@@ -1191,15 +1225,16 @@ blockquote p {
 .iso-hero__visual {
   position: absolute;
   z-index: 2;
-  right: clamp(-8.5rem, -5.8vw, -3rem);
-  bottom: clamp(-9rem, -7.2vw, -4.25rem);
+  right: clamp(-3.5rem, -2vw, -1rem);
+  bottom: clamp(-4.5rem, -3.5vw, -2rem);
   transform: rotate(-2deg);
   margin: 0;
-  width: clamp(360px, 42vw, 600px);
+  width: clamp(320px, 38vw, 510px);
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
 .iso-hero__visual img {
@@ -1303,18 +1338,18 @@ blockquote p {
   color: var(--iso-white) !important;
   opacity: 1 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25) !important;
+  box-shadow: 0 4px 12px rgba(19, 45, 86, 0.22) !important;
 }
 
 .iso-btn--outline {
-  background: transparent !important;
+  background: rgba(255, 255, 255, 0.65) !important;
   color: var(--iso-accent) !important;
-  border: 1px solid var(--iso-border-card) !important;
+  border: 1px solid rgba(19, 45, 86, 0.32) !important;
 }
 
 .iso-btn--outline:hover {
   border-color: var(--iso-accent) !important;
-  background: var(--iso-accent-bg) !important;
+  background: var(--iso-white) !important;
   color: var(--iso-accent) !important;
   opacity: 1 !important;
   box-shadow: none !important;
@@ -1346,7 +1381,7 @@ blockquote p {
 
 .iso-section:hover {
   border-color: var(--iso-accent);
-  box-shadow: 0 4px 20px rgba(13, 148, 136, 0.08);
+  box-shadow: 0 4px 20px rgba(19, 45, 86, 0.08);
 }
 
 .iso-section__label {
@@ -1430,6 +1465,19 @@ blockquote p {
   transform: translateX(2px);
 }
 
+.iso-section__status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--iso-gray-500);
+  padding: 0.38rem 0.9rem;
+  border: 1px dashed var(--iso-gray-300);
+  border-radius: 20px;
+  background: var(--iso-gray-100);
+  cursor: default;
+}
+
 /* ---- ISO CONTACT (Homepage) ---- */
 
 .iso-contact {
@@ -1509,23 +1557,19 @@ blockquote p {
 /* ---- ANIMATIONS ---- */
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .iso-hero {
-  animation: fadeIn 0.6s ease-out;
+  animation: fadeIn 0.35s ease-out;
 }
 
-.iso-section {
-  animation: fadeIn 0.6s ease-out;
-  animation-fill-mode: both;
+@media (prefers-reduced-motion: reduce) {
+  .iso-hero {
+    animation: none;
+  }
 }
-
-.iso-section:nth-child(1) { animation-delay: 0.1s; }
-.iso-section:nth-child(2) { animation-delay: 0.2s; }
-.iso-section:nth-child(3) { animation-delay: 0.3s; }
-.iso-section:nth-child(4) { animation-delay: 0.4s; }
 
 /* ---- RESPONSIVE ---- */
 
@@ -1600,6 +1644,7 @@ blockquote p {
     border: 1px solid var(--iso-gray-300) !important;
     border-radius: 20px !important;
     font-size: 0.72rem !important;
+    text-decoration: none !important;
   }
 
   .author__urls-wrapper {
@@ -1663,8 +1708,10 @@ blockquote p {
   }
 
   .iso-hero__links {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .iso-hero__visual {

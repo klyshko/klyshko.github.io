@@ -45,11 +45,9 @@
     });
   });
   var map = L.map('presentation-leaflet-map', { scrollWheelZoom: false, minZoom: 1, worldCopyJump: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    maxZoom: 20,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap</a> ' +
-      '&copy; <a href="https://carto.com/attributions" rel="noreferrer">CARTO</a>'
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap</a> contributors'
   }).addTo(map);
   var acc = (getComputedStyle(document.documentElement).getPropertyValue('--iso-accent') || '#132d56').trim() || '#132d56';
   var bounds = [];

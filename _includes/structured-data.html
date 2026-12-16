@@ -1,18 +1,20 @@
 {% include base_path %}
 
+{% assign site_abs_url = site.url | append: site.baseurl %}
 <!-- Structured Data for Academic Website -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "{{ site.author.name }}",
-  "url": "{{ site.url }}{{ site.baseurl }}",
-  "image": "{{ site.author.avatar | prepend: '/images/' | prepend: base_path }}",
-  "description": "{{ site.description }}",
-  "jobTitle": "{{ site.author.bio }}",
+  "name": {{ site.author.name | jsonify }},
+  "url": {{ site_abs_url | jsonify }},
+  "image": {{ site.author.avatar | prepend: '/images/' | prepend: site_abs_url | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "jobTitle": {{ site.author.bio | jsonify }},
   "worksFor": {
     "@type": "Organization",
-    "name": "University of Toronto"
+    "name": "Grove Biopharma",
+    "url": "https://www.grovebiopharma.com/"
   },
   "alumniOf": [
     {
@@ -20,7 +22,7 @@
       "name": "University of Toronto"
     },
     {
-      "@type": "Organization", 
+      "@type": "Organization",
       "name": "University of Massachusetts Lowell"
     },
     {
@@ -29,11 +31,12 @@
     }
   ],
   "sameAs": [
-    {% if site.author.twitter %}"https://twitter.com/{{ site.author.twitter }}",{% endif %}
-    {% if site.author.github %}"https://github.com/{{ site.author.github }}",{% endif %}
-    {% if site.author.googlescholar %}"{{ site.author.googlescholar }}",{% endif %}
-    {% if site.author.orcid %}"{{ site.author.orcid }}",{% endif %}
-    {% if site.author.linkedin %}"{{ site.author.linkedin }}"{% endif %}
+    {%- assign same_as_comma = false -%}
+    {%- if site.author.twitter -%}{% if same_as_comma %},{% endif %}"https://twitter.com/{{ site.author.twitter }}"{% assign same_as_comma = true %}{%- endif -%}
+    {%- if site.author.github -%}{% if same_as_comma %},{% endif %}"https://github.com/{{ site.author.github }}"{% assign same_as_comma = true %}{%- endif -%}
+    {%- if site.author.googlescholar -%}{% if same_as_comma %},{% endif %}{{ site.author.googlescholar | jsonify }}{% assign same_as_comma = true %}{%- endif -%}
+    {%- if site.author.orcid -%}{% if same_as_comma %},{% endif %}{{ site.author.orcid | jsonify }}{% assign same_as_comma = true %}{%- endif -%}
+    {%- if site.author.linkedin -%}{% if same_as_comma %},{% endif %}"https://www.linkedin.com/in/{{ site.author.linkedin }}"{% assign same_as_comma = true %}{%- endif -%}
   ]
 }
 </script>
@@ -44,29 +47,29 @@
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "{{ page.title }}",
-  "description": "{{ page.excerpt | strip_html | strip_newlines | escape }}",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.excerpt | strip_html | strip_newlines | jsonify }},
   "author": {
     "@type": "Person",
-    "name": "{{ site.author.name }}"
+    "name": {{ site.author.name | jsonify }}
   },
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "publisher": {
     "@type": "Organization",
-    "name": "{{ page.venue }}"
+    "name": {{ page.venue | jsonify }}
   },
   {% if page.paperurl %}
-  "url": "{{ page.paperurl | prepend: base_path }}",
+  "url": {{ page.paperurl | prepend: site_abs_url | jsonify }},
   {% endif %}
-  "citation": "{{ page.citation }}",
-  "keywords": "{{ page.tags | join: ', ' }}",
+  "citation": {{ page.citation | strip_html | jsonify }},
+  "keywords": {{ page.tags | join: ', ' | jsonify }},
   "about": [
     {
       "@type": "Thing",
       "name": "Computational Biology"
     },
     {
-      "@type": "Thing", 
+      "@type": "Thing",
       "name": "Biophysics"
     },
     {
@@ -84,23 +87,23 @@
 {
   "@context": "https://schema.org",
   "@type": "PresentationDigitalDocument",
-  "name": "{{ page.title }}",
-  "description": "{{ page.excerpt | strip_html | strip_newlines | escape }}",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.list_summary | default: page.excerpt | strip_html | strip_newlines | jsonify }},
   "author": {
     "@type": "Person",
-    "name": "{{ site.author.name }}"
+    "name": {{ site.author.name | jsonify }}
   },
   "dateCreated": "{{ page.date | date_to_xmlschema }}",
   {% if page.venue %}
   "publisher": {
     "@type": "Organization",
-    "name": "{{ page.venue }}"
+    "name": {{ page.venue | jsonify }}
   },
   {% endif %}
   {% if page.location %}
   "contentLocation": {
     "@type": "Place",
-    "name": "{{ page.location }}"
+    "name": {{ page.location | jsonify }}
   },
   {% endif %}
   "about": [
@@ -110,7 +113,7 @@
     },
     {
       "@type": "Thing",
-      "name": "{{ page.type | default: 'Conference Presentation' }}"
+      "name": {{ page.type | default: 'Conference Presentation' | jsonify }}
     }
   ]
 }
@@ -123,27 +126,27 @@
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Publications - {{ site.author.name }}",
-  "description": "Academic publications and research papers by {{ site.author.name }}",
-  "url": "{{ page.url | prepend: site.url }}",
+  "name": {{ "Publications - " | append: site.author.name | jsonify }},
+  "description": {{ "Academic publications and research papers by " | append: site.author.name | jsonify }},
+  "url": {{ page.url | prepend: site_abs_url | jsonify }},
   "author": {
     "@type": "Person",
-    "name": "{{ site.author.name }}"
+    "name": {{ site.author.name | jsonify }}
   },
   "mainEntity": {
     "@type": "ItemList",
     "numberOfItems": {{ site.publications.size }},
     "itemListElement": [
-      {% for pub in site.publications limit: 10 %}
+      {% for pub in site.publications reversed limit: 10 %}
       {
         "@type": "ScholarlyArticle",
         "position": {{ forloop.index }},
-        "name": "{{ pub.title }}",
-        "url": "{{ pub.url | prepend: site.url }}",
+        "name": {{ pub.title | jsonify }},
+        "url": {{ pub.url | prepend: site_abs_url | jsonify }},
         "datePublished": "{{ pub.date | date_to_xmlschema }}",
         "author": {
           "@type": "Person",
-          "name": "{{ site.author.name }}"
+          "name": {{ site.author.name | jsonify }}
         }
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
