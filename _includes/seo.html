@@ -71,6 +71,12 @@
   {% else %}
     {% assign seo_image = page.header.overlay_image | prepend: "/images/" | prepend: seo_url %}
   {% endif %}
+{% elsif page.teaser_image %}
+  {% if page.teaser_image contains "://" %}
+    {% assign seo_image = page.teaser_image %}
+  {% else %}
+    {% assign seo_image = page.teaser_image | prepend: seo_url %}
+  {% endif %}
 {% elsif default_social_image %}
   {% if default_social_image contains "://" %}
     {% assign seo_image = default_social_image %}
@@ -90,7 +96,7 @@
   <meta property="og:type" content="website">
 {% endif %}
 
-<meta name="twitter:card" content="{% if page.header.image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:card" content="{% if page.header.image or page.teaser_image %}summary_large_image{% else %}summary{% endif %}">
 <meta name="twitter:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
 {% if seo_description and seo_description != "" %}
   <meta name="twitter:description" content="{{ seo_description }}">
